@@ -4,6 +4,9 @@ import requests
 import sys
 
 def get_data(api_url):
+    '''
+    Function to perform API Calls
+    '''
     try:
         r = requests.get(api_url, timeout=100) 
         if r.status_code == 200:
