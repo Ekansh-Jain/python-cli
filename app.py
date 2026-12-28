@@ -25,4 +25,5 @@ def main():
     args = arg.parse_args()
     get_data(args.target)
 
-main()
+if __name__ == "__main__":
+    main()
