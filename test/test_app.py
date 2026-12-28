@@ -1,8 +1,8 @@
 import pytest
-from app import get_data
+import app
 
 def test_get_data():
     with pytest.raises(SystemExit) as e:
-        get_data("abc")
+        app.main(["--target", "abc"])
     assert e.type == SystemExit
     assert e.value.code == 1
