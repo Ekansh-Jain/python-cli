@@ -1,7 +1,8 @@
 import argparse
 import json
-import requests
 import sys
+
+import requests
 
 def get_data(api_url):
     '''
@@ -15,7 +16,7 @@ def get_data(api_url):
             sys.exit(0)
         print(json.dumps({"target": api_url, "status_code": r.status_code, "healthy": False}))
         sys.exit(1)
-    except requests.exceptions.RequestException as e:
+    except requests.exceptions.RequestException:
         print(json.dumps({"target": api_url, "status_code": -1, "healthy": False}))
         sys.exit(1)
 
