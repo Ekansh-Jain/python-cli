@@ -4,6 +4,7 @@ import sys
 
 import requests
 
+
 def get_data(api_url):
     '''
     Function to perform API Calls
