@@ -22,6 +22,9 @@ def get_data(api_url):
         sys.exit(1)
 
 def main():
+    """
+    Main function
+    """
     arg = argparse.ArgumentParser()
     arg.add_argument("-target", "--target", required=True)
     args = arg.parse_args()
