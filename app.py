@@ -1,7 +1,9 @@
 import argparse
 import json
-import requests
 import sys
+
+import requests
+
 
 def get_data(api_url):
     '''
@@ -15,14 +17,18 @@ def get_data(api_url):
             sys.exit(0)
         print(json.dumps({"target": api_url, "status_code": r.status_code, "healthy": False}))
         sys.exit(1)
-    except requests.exceptions.RequestException as e:
+    except requests.exceptions.RequestException:
         print(json.dumps({"target": api_url, "status_code": -1, "healthy": False}))
         sys.exit(1)
 
 def main():
+    """
+    Main function
+    """
     arg = argparse.ArgumentParser()
     arg.add_argument("-target", "--target", required=True)
     args = arg.parse_args()
     get_data(args.target)
 
-main()
+if __name__ == "__main__":
+    main()
